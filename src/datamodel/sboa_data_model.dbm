@@ -1,22 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
 CAUTION: Do not modify this file unless you know what you are doing.
-         Unexpected results may occur if the code is changed deliberately.
+ Unexpected results may occur if the code is changed deliberately.
 -->
-<dbmodel pgmodeler-ver="0.9.2-beta1" author="Daniel Brosnan Blázquez" last-position="0,346" last-zoom="1" max-obj-count="4"
-	 default-schema="sboa" default-owner="postgres">
+<dbmodel pgmodeler-ver="1.2.3" use-changelog="false" max-obj-count="4"
+	 gen-disabled-objs-code="false" show-sys-schemas-rects="true"
+	 last-position="0,0" last-zoom="1"
+	 default-owner="postgres"
+	 layers="Default,"
+	 active-layers=""
+	 layer-name-colors="#000000"
+	 layer-rect-colors="#b4b4b4"
+	 show-layer-names="false" show-layer-rects="false">
 <role name="sboa"
-      inherit="true"
-      login="true">
+ inherit="true"
+ login="true">
 </role>
 
 <database name="sboadb" is-template="false" allow-conns="true">
 </database>
 
-<schema name="public" layer="0" fill-color="#e1e1e1" sql-disabled="true">
+<schema name="public" layers="0" fill-color="#e1e1e1" name-color="#000000" sql-disabled="true">
 </schema>
 
-<schema name="sboa" layer="0" rect-visible="true" fill-color="#e1e1e1">
+<schema name="sboa" layers="0" rect-visible="true" fill-color="#e1e1e1" name-color="#000000">
 	<role name="sboa"/>
 </schema>
 
@@ -33,7 +40,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</element>
 </opclass>
 
-<table name="rules" layer="0" collapse-mode="2" max-obj-count="6">
+<table name="rules" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
 	<schema name="sboa"/>
 	<role name="sboa"/>
 	<position x="600" y="400"/>
@@ -60,7 +67,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="tasks" layer="0" collapse-mode="2" pagination="true" attribs-page="0" ext-attribs-page="0" max-obj-count="7">
+<table name="tasks" layers="0" collapse-mode="2" pagination="true" attribs-page="0" ext-attribs-page="0" max-obj-count="7" z-value="0">
 	<schema name="sboa"/>
 	<role name="sboa"/>
 	<position x="1060" y="420"/>
@@ -89,23 +96,22 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="rule_uuid" index="5"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="rules_fk" index="1"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<relationship name="rules_has_many_tasks" type="rel1n" layer="0"
+<relationship name="rules_has_many_tasks" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#a24b6d"
 	 src-table="sboa.rules"
 	 dst-table="sboa.tasks"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<table name="triggerings" layer="0" collapse-mode="2" max-obj-count="4">
+<table name="triggerings" layers="0" collapse-mode="2" max-obj-count="4" z-value="0">
 	<schema name="sboa"/>
 	<role name="sboa"/>
 	<position x="840" y="580"/>
@@ -125,16 +131,15 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="task_uuid" index="3"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="tasks_fk" index="0"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<relationship name="tasks_has_many_triggerings" type="rel1n" layer="0"
+<relationship name="tasks_has_many_triggerings" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#455cfe"
 	 src-table="sboa.tasks"
 	 dst-table="sboa.triggerings"
@@ -142,7 +147,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	del-action="CASCADE"/>
 
 <index name="idx_rule_name" table="sboa.rules"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -150,7 +155,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_rule_name_gin" table="sboa.rules"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -159,7 +164,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_triggering_time" table="sboa.tasks"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="triggering_time"/>
@@ -167,7 +172,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_task_name" table="sboa.tasks"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -175,7 +180,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_task_name_gin" table="sboa.tasks"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -184,7 +189,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_triggering_date" table="sboa.triggerings"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="date"/>

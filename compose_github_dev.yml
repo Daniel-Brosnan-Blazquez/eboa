@@ -2,11 +2,18 @@
 services:
 
    eboa_db:
-      image: mdillon/postgis
+      image: postgis/postgis:16-3.5
       container_name: eboa_db
       restart: always
       shm_size: 512M
-      command: -c max_connections=5000 -c max_locks_per_transaction=5000
+      command: -c max_connections=100 -c max_locks_per_transaction=128
+      environment:
+         POSTGRES_HOST_AUTH_METHOD: trust
+      healthcheck:
+         test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d postgres"]
+         interval: 2s
+         timeout: 5s
+         retries: 30
       networks:
          - boa_network
 
@@ -16,9 +23,14 @@ services:
          dockerfile: Dockerfile.github.dev
          args:
             - REPOSITORY_URI=${REPOSITORY_URI}
-            - GITHUB_BRANCH=${GITHUB_BRANCH}         
+            - GITHUB_BRANCH=${GITHUB_BRANCH}
+            - UID_HOST_USER=${UID_HOST_USER:-1000}
+            - GID_HOST_USER=${GID_HOST_USER:-1000}
       container_name : eboa
       hostname       : eboa
+      depends_on:
+         eboa_db:
+            condition: service_healthy
       environment    :
          - EBOA_DDBB_HOST=eboa_db
          - SBOA_DDBB_HOST=eboa_db

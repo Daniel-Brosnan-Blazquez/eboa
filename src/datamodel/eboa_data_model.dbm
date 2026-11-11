@@ -1,22 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
 CAUTION: Do not modify this file unless you know what you are doing.
-         Unexpected results may occur if the code is changed deliberately.
+ Unexpected results may occur if the code is changed deliberately.
 -->
-<dbmodel pgmodeler-ver="0.9.2" author="Daniel Brosnan Blázquez" last-position="0,327" last-zoom="0.6" max-obj-count="60"
-	 default-owner="postgres">
+<dbmodel pgmodeler-ver="1.2.3" use-changelog="false" max-obj-count="60"
+	 gen-disabled-objs-code="false" show-sys-schemas-rects="true"
+	 last-position="0,0" last-zoom="1"
+	 default-owner="postgres"
+	 layers="Default,"
+	 active-layers=""
+	 layer-name-colors="#000000"
+	 layer-rect-colors="#b4b4b4"
+	 show-layer-names="false" show-layer-rects="false">
 <role name="eboa"
-      inherit="true"
-      login="true">
+ inherit="true"
+ login="true">
 </role>
 
 <database name="eboadb" is-template="false" allow-conns="true">
 </database>
 
-<schema name="public" layer="0" fill-color="#e1e1e1" sql-disabled="true" faded-out="true">
+<schema name="public" layers="0" fill-color="#e1e1e1" name-color="#000000" sql-disabled="true" faded-out="true">
 </schema>
 
-<schema name="eboa" layer="0" fill-color="#e1e1e1" faded-out="true">
+<schema name="eboa" layers="0" fill-color="#e1e1e1" name-color="#000000" faded-out="true">
 	<role name="eboa"/>
 </schema>
 
@@ -24,7 +31,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<schema name="eboa"/>
 </extension>
 
-<table name="events" layer="0" collapse-mode="2" max-obj-count="9">
+<table name="events" layers="0" collapse-mode="2" max-obj-count="9" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1000" y="1040"/>
@@ -51,7 +58,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="gauges" layer="0" collapse-mode="2" max-obj-count="6">
+<table name="gauges" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1000" y="760"/>
@@ -72,7 +79,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="sources" layer="0" collapse-mode="2" max-obj-count="30">
+<table name="sources" layers="0" collapse-mode="2" max-obj-count="30" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="960" y="1240"/>
@@ -155,13 +162,11 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="dim_signature_uuid" index="24"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="dim_signatures_fk" index="1"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<table name="dim_signatures" layer="0" collapse-mode="2" max-obj-count="2">
+<table name="dim_signatures" layers="0" collapse-mode="2" max-obj-count="2" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1380" y="620"/>
@@ -179,7 +184,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="explicit_refs" layer="0" collapse-mode="2" max-obj-count="4">
+<table name="explicit_refs" layers="0" collapse-mode="2" max-obj-count="4" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1380" y="1140"/>
@@ -200,7 +205,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="event_texts" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="event_texts" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="620" y="780"/>
@@ -221,7 +226,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="event_doubles" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="event_doubles" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="620" y="940"/>
@@ -242,7 +247,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="event_objects" layer="0" collapse-mode="2" max-obj-count="6">
+<table name="event_objects" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="620" y="1260"/>
@@ -260,7 +265,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="event_geometries" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="event_geometries" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="620" y="1400"/>
@@ -281,7 +286,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="annotations" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="annotations" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1380" y="860"/>
@@ -302,7 +307,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="annotation_texts" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="annotation_texts" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1940" y="840"/>
@@ -323,7 +328,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="annotation_doubles" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="annotation_doubles" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1940" y="1020"/>
@@ -344,7 +349,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="annotation_objects" layer="0" collapse-mode="2" max-obj-count="6">
+<table name="annotation_objects" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1940" y="1380"/>
@@ -362,7 +367,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="annotation_geometries" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="annotation_geometries" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1940" y="1540"/>
@@ -383,7 +388,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="annotation_cnfs" layer="0" collapse-mode="2" pagination="true" attribs-page="0" ext-attribs-page="0" max-obj-count="6">
+<table name="annotation_cnfs" layers="0" collapse-mode="2" pagination="true" attribs-page="0" ext-attribs-page="0" max-obj-count="6" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1380" y="700"/>
@@ -404,7 +409,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="event_links" layer="0" collapse-mode="2" pagination="true" attribs-page="0" ext-attribs-page="0" max-obj-count="3">
+<table name="event_links" layers="0" collapse-mode="2" pagination="true" attribs-page="0" ext-attribs-page="0" max-obj-count="3" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1000" y="920"/>
@@ -416,7 +421,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="explicit_ref_cnfs" layer="0" collapse-mode="2" max-obj-count="2">
+<table name="explicit_ref_cnfs" layers="0" collapse-mode="2" max-obj-count="2" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1380" y="1260"/>
@@ -434,7 +439,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="explicit_ref_links" layer="0" collapse-mode="2" max-obj-count="3">
+<table name="explicit_ref_links" layers="0" collapse-mode="2" max-obj-count="3" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1380" y="1040"/>
@@ -446,7 +451,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="source_statuses" layer="0" collapse-mode="2" max-obj-count="6">
+<table name="source_statuses" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="980" y="1760"/>
@@ -467,7 +472,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="event_booleans" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="event_booleans" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="620" y="620"/>
@@ -490,23 +495,22 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="event_uuid" index="5"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="events_fk" index="0"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<relationship name="events_has_many_event_booleans" type="rel1n" layer="0"
+<relationship name="events_has_many_event_booleans" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#a26a06"
 	 src-table="eboa.events"
 	 dst-table="eboa.event_booleans"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<table name="annotation_booleans" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="annotation_booleans" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1940" y="660"/>
@@ -527,7 +531,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="annotation_timestamps" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="annotation_timestamps" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1940" y="1200"/>
@@ -550,36 +554,37 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="annotation_uuid" index="5"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="annotations_fk" index="0"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<relationship name="annotations_has_many_annotation_timestamps" type="rel1n" layer="0"
+<relationship name="annotations_has_many_annotation_timestamps" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#b6e88e"
 	 src-table="eboa.annotations"
 	 dst-table="eboa.annotation_timestamps"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="annotations_has_many_annotation_booleans" type="rel1n" layer="0"
+<relationship name="annotations_has_many_annotation_booleans" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#08b8c3"
 	 src-table="eboa.annotations"
 	 dst-table="eboa.annotation_booleans"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="sources_has_many_source_statuss" type="rel1n" layer="0"
+<relationship name="sources_has_many_source_statuss" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#b10cb2"
 	 src-table="eboa.sources"
 	 dst-table="eboa.source_statuses"
@@ -590,20 +595,22 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<relationship name="explicit_refs_has_many_annotations" type="rel1n" layer="0"
+<relationship name="explicit_refs_has_many_annotations" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#2cc8ae"
 	 src-table="eboa.explicit_refs"
 	 dst-table="eboa.annotations"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="gauge_cnfs_has_many_events" type="rel1n" layer="0"
+<relationship name="gauge_cnfs_has_many_events" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#6d0204"
 	 src-table="eboa.gauges"
 	 dst-table="eboa.events"
@@ -614,10 +621,11 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<relationship name="sources_has_many_events" type="rel1n" layer="0"
+<relationship name="sources_has_many_events" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#d4bcfa"
 	 src-table="eboa.sources"
 	 dst-table="eboa.events"
@@ -628,7 +636,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<table name="event_keys" layer="0" collapse-mode="2" max-obj-count="6">
+<table name="event_keys" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1000" y="620"/>
@@ -640,7 +648,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="event_timestamps" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="event_timestamps" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="620" y="1100"/>
@@ -663,46 +671,48 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="event_uuid" index="5"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="events_fk" index="0"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<relationship name="events_has_many_event_timestamps" type="rel1n" layer="0"
+<relationship name="events_has_many_event_timestamps" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#802ea1"
 	 src-table="eboa.events"
 	 dst-table="eboa.event_timestamps"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="events_has_many_event_doubles" type="rel1n" layer="0"
+<relationship name="events_has_many_event_doubles" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#0f0851"
 	 src-table="eboa.events"
 	 dst-table="eboa.event_doubles"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="events_has_many_event_strings" type="rel1n" layer="0"
+<relationship name="events_has_many_event_strings" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#58d249"
 	 src-table="eboa.events"
 	 dst-table="eboa.event_texts"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="events_has_many_event_objects" type="rel1n" layer="0"
+<relationship name="events_has_many_event_objects" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#39b4fb"
 	 src-table="eboa.events"
 	 dst-table="eboa.event_objects"
@@ -713,40 +723,44 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<relationship name="events_has_many_event_geometries" type="rel1n" layer="0"
+<relationship name="events_has_many_event_geometries" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#901502"
 	 src-table="eboa.events"
 	 dst-table="eboa.event_geometries"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="annotations_has_many_annotation_strings" type="rel1n" layer="0"
+<relationship name="annotations_has_many_annotation_strings" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#860d13"
 	 src-table="eboa.annotations"
 	 dst-table="eboa.annotation_texts"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="annotations_has_many_annotation_objects" type="rel1n" layer="0"
+<relationship name="annotations_has_many_annotation_objects" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#a9c016"
 	 src-table="eboa.annotations"
 	 dst-table="eboa.annotation_objects"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="annotations_has_many_annotation_doubles" type="rel1n" layer="0"
+<relationship name="annotations_has_many_annotation_doubles" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#9373f2"
 	 src-table="eboa.annotations"
 	 dst-table="eboa.annotation_doubles"
@@ -757,20 +771,22 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<relationship name="annotations_has_many_annotation_geometries" type="rel1n" layer="0"
+<relationship name="annotations_has_many_annotation_geometries" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#543aed"
 	 src-table="eboa.annotations"
 	 dst-table="eboa.annotation_geometries"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="explicit_refs_has_many_events" type="rel1n" layer="0"
+<relationship name="explicit_refs_has_many_events" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#45ccec"
 	 src-table="eboa.explicit_refs"
 	 dst-table="eboa.events"
@@ -781,10 +797,11 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<relationship name="sources_has_many_annotations" type="rel1n" layer="0"
+<relationship name="sources_has_many_annotations" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#8086b1"
 	 src-table="eboa.sources"
 	 dst-table="eboa.annotations"
@@ -795,40 +812,44 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<relationship name="annotation_cnfs_has_many_annotations" type="rel1n" layer="0"
+<relationship name="annotation_cnfs_has_many_annotations" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#85b7e8"
 	 src-table="eboa.annotation_cnfs"
 	 dst-table="eboa.annotations"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="events_has_many_event_links" type="rel1n" layer="0"
+<relationship name="events_has_many_event_links" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#7a8e98"
 	 src-table="eboa.events"
 	 dst-table="eboa.event_links"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="explicit_ref_cnfs_has_many_explicit_refs" type="rel1n" layer="0"
+<relationship name="explicit_ref_cnfs_has_many_explicit_refs" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#65f8ad"
 	 src-table="eboa.explicit_ref_cnfs"
 	 dst-table="eboa.explicit_refs"
 	 src-required="false" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="dim_signatures_has_many_sources" type="rel1n" layer="0"
+<relationship name="dim_signatures_has_many_sources" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#e763e7"
 	 src-table="eboa.dim_signatures"
 	 dst-table="eboa.sources"
@@ -842,30 +863,33 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<relationship name="dim_signatures_has_many_annotation_cnfs" type="rel1n" layer="0"
+<relationship name="dim_signatures_has_many_annotation_cnfs" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#a32138"
 	 src-table="eboa.dim_signatures"
 	 dst-table="eboa.annotation_cnfs"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="dim_signatures_has_many_gauge_cnfs" type="rel1n" layer="0"
+<relationship name="dim_signatures_has_many_gauge_cnfs" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#b838a6"
 	 src-table="eboa.dim_signatures"
 	 dst-table="eboa.gauges"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="explicit_refs_has_many_explicit_ref_links" type="rel1n" layer="0"
+<relationship name="explicit_refs_has_many_explicit_ref_links" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#7b71e0"
 	 src-table="eboa.explicit_refs"
 	 dst-table="eboa.explicit_ref_links"
@@ -877,7 +901,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </relationship>
 
 <index name="pk_eventss" table="eboa.events"
-	 concurrent="false" unique="true" fast-update="false" buffering="false"
+	 concurrent="false" unique="true" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="true" nulls-first="false" asc-order="true">
 			<column name="event_uuid"/>
@@ -885,7 +909,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_events_visible" table="eboa.events"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="visible"/>
@@ -893,7 +917,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_events_start" table="eboa.events"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="true" nulls-first="false" asc-order="true">
 			<column name="start"/>
@@ -901,7 +925,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_events_stop" table="eboa.events"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="stop"/>
@@ -909,7 +933,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_events_gauge_id" table="eboa.events"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="gauge_uuid"/>
@@ -917,7 +941,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_events_ingestion_time" table="eboa.events"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="ingestion_time"/>
@@ -925,7 +949,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_events_explicit_ref_id" table="eboa.events"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="explicit_ref_uuid"/>
@@ -933,7 +957,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_boolean_event_uuid" table="eboa.event_booleans"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="event_uuid"/>
@@ -941,7 +965,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_boolean_value" table="eboa.event_booleans"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -949,7 +973,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_boolean_name" table="eboa.event_booleans"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -957,7 +981,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_text_event_uuid" table="eboa.event_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="event_uuid"/>
@@ -965,7 +989,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_text_value" table="eboa.event_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -973,7 +997,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_text_name" table="eboa.event_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -981,7 +1005,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_double_event_uuid" table="eboa.event_doubles"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="event_uuid"/>
@@ -989,7 +1013,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_double_value" table="eboa.event_doubles"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -997,7 +1021,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_double_name" table="eboa.event_doubles"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1005,7 +1029,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_timestamp_event_uuid" table="eboa.event_timestamps"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="event_uuid"/>
@@ -1013,7 +1037,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_timestamp_value" table="eboa.event_timestamps"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -1021,7 +1045,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_timestamp_name" table="eboa.event_timestamps"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1029,7 +1053,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_object_event_uuid" table="eboa.event_objects"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="event_uuid"/>
@@ -1037,7 +1061,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_object_name" table="eboa.event_objects"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1045,7 +1069,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_geometry_event_uuid" table="eboa.event_geometries"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="event_uuid"/>
@@ -1053,7 +1077,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_geometry_name" table="eboa.event_geometries"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1061,7 +1085,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_geometry_value" table="eboa.event_geometries"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gist" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -1069,7 +1093,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_boolean_annotation_uuid" table="eboa.annotation_booleans"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="annotation_uuid"/>
@@ -1077,7 +1101,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_boolean_value" table="eboa.annotation_booleans"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -1085,7 +1109,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_boolean_name" table="eboa.annotation_booleans"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1093,7 +1117,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_timestamp_annotation_uuid" table="eboa.annotation_timestamps"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="annotation_uuid"/>
@@ -1101,7 +1125,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_timestamp_value" table="eboa.annotation_timestamps"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -1109,7 +1133,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_timestamp_name" table="eboa.annotation_timestamps"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1117,7 +1141,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_text_annotation_uuid" table="eboa.annotation_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="annotation_uuid"/>
@@ -1125,7 +1149,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_text_value" table="eboa.annotation_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -1133,7 +1157,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_text_name" table="eboa.annotation_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1141,7 +1165,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_double_annotation_uuid" table="eboa.annotation_doubles"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="annotation_uuid"/>
@@ -1149,7 +1173,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_double_value" table="eboa.annotation_doubles"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -1157,7 +1181,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_double_name" table="eboa.annotation_doubles"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1165,7 +1189,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_object_annotation_uuid" table="eboa.annotation_objects"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="annotation_uuid"/>
@@ -1173,7 +1197,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_object_name" table="eboa.annotation_objects"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1181,7 +1205,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_geometry_annotation_uuid" table="eboa.annotation_geometries"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="annotation_uuid"/>
@@ -1189,7 +1213,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_geometry_name" table="eboa.annotation_geometries"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1197,7 +1221,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_geometry_value" table="eboa.annotation_geometries"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gist" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -1205,7 +1229,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_gauge_cnf_system" table="eboa.gauges"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="system"/>
@@ -1213,7 +1237,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_gauge_cnf_name" table="eboa.gauges"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1221,7 +1245,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_gauge_cnf_dim_signature_id" table="eboa.gauges"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="dim_signature_uuid"/>
@@ -1229,7 +1253,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_links_name" table="eboa.event_links"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1237,7 +1261,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_links_event_uuid" table="eboa.event_links"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="event_uuid"/>
@@ -1245,7 +1269,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_dim_signature_dim_signature" table="eboa.dim_signatures"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="dim_signature"/>
@@ -1253,7 +1277,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_cnf_name" table="eboa.annotation_cnfs"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1261,7 +1285,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_cnf_system" table="eboa.annotation_cnfs"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="system"/>
@@ -1269,7 +1293,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_cnf_dim_signature_id" table="eboa.annotation_cnfs"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="dim_signature_uuid"/>
@@ -1277,7 +1301,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_ingestion_time" table="eboa.annotations"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="ingestion_time"/>
@@ -1285,7 +1309,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_explicit_ref_id" table="eboa.annotations"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="explicit_ref_uuid"/>
@@ -1293,7 +1317,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_visible" table="eboa.annotations"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="visible"/>
@@ -1301,7 +1325,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_processing_uuid" table="eboa.annotations"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="source_uuid"/>
@@ -1309,7 +1333,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_links_name" table="eboa.explicit_ref_links"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1317,7 +1341,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_links_explicit_ref_id" table="eboa.explicit_ref_links"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="explicit_ref_uuid"/>
@@ -1325,7 +1349,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_ingestion_time" table="eboa.explicit_refs"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="ingestion_time"/>
@@ -1333,7 +1357,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_explicit_ref" table="eboa.explicit_refs"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="explicit_ref"/>
@@ -1341,7 +1365,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_expl_ref_cnf_id" table="eboa.explicit_refs"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="expl_ref_cnf_uuid"/>
@@ -1349,7 +1373,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_cnf_name" table="eboa.explicit_ref_cnfs"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1357,7 +1381,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_processing_filename" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1365,7 +1389,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_processing_validity_start" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="validity_start"/>
@@ -1373,7 +1397,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_processing_validity_stop" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="validity_stop"/>
@@ -1381,7 +1405,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_processing_generation_time" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generation_time"/>
@@ -1389,7 +1413,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_processing_reception_time" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="reception_time"/>
@@ -1397,7 +1421,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_processing_ingestion_time" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="ingestion_time"/>
@@ -1405,7 +1429,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_processing_ingestion_duration" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="ingestion_duration"/>
@@ -1413,7 +1437,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_processing_dim_exec_version" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="processor_version"/>
@@ -1421,7 +1445,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_status_time_stamp" table="eboa.source_statuses"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="time_stamp"/>
@@ -1429,7 +1453,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_status_proc_status" table="eboa.source_statuses"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="status"/>
@@ -1437,7 +1461,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_status_processing_uuid" table="eboa.source_statuses"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="source_uuid"/>
@@ -1445,7 +1469,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_keys_event_key" table="eboa.event_keys"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="event_key"/>
@@ -1456,10 +1480,11 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<columns names="name,processor_version,dim_signature_uuid,processor" ref-type="src-columns"/>
 </constraint>
 
-<relationship name="events_has_many_event_keys" type="rel1n" layer="0"
+<relationship name="events_has_many_event_keys" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#435b67"
 	 src-table="eboa.events"
 	 dst-table="eboa.event_keys"
@@ -1470,10 +1495,11 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<columns names="event_key,event_uuid" ref-type="src-columns"/>
 </constraint>
 
-<relationship name="dim_signatures_has_many_event_keys" type="rel1n" layer="0"
+<relationship name="dim_signatures_has_many_event_keys" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#bc867e"
 	 src-table="eboa.dim_signatures"
 	 dst-table="eboa.event_keys"
@@ -1485,7 +1511,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </relationship>
 
 <index name="idx_event_keys_visible" table="eboa.event_keys"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="visible"/>
@@ -1493,7 +1519,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_keys_event_uuid" table="eboa.event_keys"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="event_uuid"/>
@@ -1501,7 +1527,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_keys_dim_signature_id" table="eboa.event_keys"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="dim_signature_uuid"/>
@@ -1509,7 +1535,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_events_processing_uuid" table="eboa.events"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="source_uuid"/>
@@ -1517,7 +1543,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_annotation_cnf_id" table="eboa.annotations"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="annotation_cnf_uuid"/>
@@ -1636,7 +1662,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<columns names="position,parent_level,parent_position,annotation_uuid" ref-type="src-columns"/>
 </constraint>
 
-<table name="event_alerts" layer="0" collapse-mode="2" max-obj-count="14">
+<table name="event_alerts" layers="0" collapse-mode="2" max-obj-count="14" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1340" y="1360"/>
@@ -1678,14 +1704,12 @@ CAUTION: Do not modify this file unless you know what you are doing.
 		<object name="alert_uuid" index="10"/>
 		<object name="event_uuid" index="11"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="alerts_fk" index="1"/>
 		<object name="events_fk" index="2"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<table name="alerts" layer="0" collapse-mode="2" max-obj-count="6">
+<table name="alerts" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1600" y="1880"/>
@@ -1709,7 +1733,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="source_alerts" layer="0" collapse-mode="2" max-obj-count="14">
+<table name="source_alerts" layers="0" collapse-mode="2" max-obj-count="14" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1320" y="1640"/>
@@ -1751,14 +1775,12 @@ CAUTION: Do not modify this file unless you know what you are doing.
 		<object name="alert_uuid" index="10"/>
 		<object name="source_uuid" index="11"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="alerts_fk" index="1"/>
 		<object name="sources_fk" index="2"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<table name="explicit_ref_alerts" layer="0" collapse-mode="2" max-obj-count="14">
+<table name="explicit_ref_alerts" layers="0" collapse-mode="2" max-obj-count="14" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1640" y="1260"/>
@@ -1800,37 +1822,38 @@ CAUTION: Do not modify this file unless you know what you are doing.
 		<object name="alert_uuid" index="10"/>
 		<object name="explicit_ref_uuid" index="11"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="alerts_fk" index="0"/>
 		<object name="explicit_refs_fk" index="2"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<relationship name="alerts_has_many_explicit_ref_alerts" type="rel1n" layer="0"
+<relationship name="alerts_has_many_explicit_ref_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#279006"
 	 src-table="eboa.alerts"
 	 dst-table="eboa.explicit_ref_alerts"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="alerts_has_many_sources_alerts" type="rel1n" layer="0"
+<relationship name="alerts_has_many_sources_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#b96d67"
 	 src-table="eboa.alerts"
 	 dst-table="eboa.source_alerts"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="alerts_has_many_event_alerts" type="rel1n" layer="0"
+<relationship name="alerts_has_many_event_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#fe01ee"
 	 src-table="eboa.alerts"
 	 dst-table="eboa.event_alerts"
@@ -1841,30 +1864,33 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<relationship name="events_has_many_event_alerts" type="rel1n" layer="0"
+<relationship name="events_has_many_event_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#c35c1e"
 	 src-table="eboa.events"
 	 dst-table="eboa.event_alerts"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="explicit_refs_has_many_explicit_ref_alerts" type="rel1n" layer="0"
+<relationship name="explicit_refs_has_many_explicit_ref_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#cdf733"
 	 src-table="eboa.explicit_refs"
 	 dst-table="eboa.explicit_ref_alerts"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="sources_has_many_sources_alerts" type="rel1n" layer="0"
+<relationship name="sources_has_many_sources_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#daab63"
 	 src-table="eboa.sources"
 	 dst-table="eboa.source_alerts"
@@ -1875,7 +1901,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<table name="alert_groups" layer="0" collapse-mode="2" max-obj-count="2">
+<table name="alert_groups" layers="0" collapse-mode="2" max-obj-count="2" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1600" y="2040"/>
@@ -1893,10 +1919,11 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<relationship name="alert_groups_has_many_alerts" type="rel1n" layer="0"
+<relationship name="alert_groups_has_many_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#d21594"
 	 src-table="eboa.alert_groups"
 	 dst-table="eboa.alerts"
@@ -1908,7 +1935,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </relationship>
 
 <index name="idx_processing_dim_signature_id" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="dim_signature_uuid"/>
@@ -1929,7 +1956,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </opclass>
 
 <index name="idx_event_boolean_name_gin" table="eboa.event_booleans"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1938,7 +1965,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_text_value_gin" table="eboa.event_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -1947,7 +1974,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_text_name_gin" table="eboa.event_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1956,7 +1983,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_double_name_gin" table="eboa.event_doubles"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1965,7 +1992,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_timestamp_name_gin" table="eboa.event_timestamps"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1974,7 +2001,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_object_name_gin" table="eboa.event_objects"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1983,7 +2010,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_geometry_name_gin" table="eboa.event_geometries"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -1992,7 +2019,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_boolean_name_gin" table="eboa.annotation_booleans"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2001,7 +2028,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_timestamp_name_gin" table="eboa.annotation_timestamps"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2010,7 +2037,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_text_value_gin" table="eboa.annotation_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -2019,7 +2046,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_text_name_gin" table="eboa.annotation_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2028,7 +2055,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_double_name_gin" table="eboa.annotation_doubles"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2037,7 +2064,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_object_name_gin" table="eboa.annotation_objects"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2046,7 +2073,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_geometry_name_gin" table="eboa.annotation_geometries"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2055,7 +2082,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_gauge_cnf_system_gin" table="eboa.gauges"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="system"/>
@@ -2064,7 +2091,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_gauge_cnf_name_gin" table="eboa.gauges"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2073,7 +2100,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_links_name_gin" table="eboa.event_links"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2082,7 +2109,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_dim_signature_dim_signature_gin" table="eboa.dim_signatures"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="dim_signature"/>
@@ -2091,7 +2118,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_cnf_name_gin" table="eboa.annotation_cnfs"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2100,7 +2127,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_cnf_system_gin" table="eboa.annotation_cnfs"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="system"/>
@@ -2109,7 +2136,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_links_name_gin" table="eboa.explicit_ref_links"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2118,7 +2145,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_explicit_ref_gin" table="eboa.explicit_refs"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="explicit_ref"/>
@@ -2127,7 +2154,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_cnf_name_gin" table="eboa.explicit_ref_cnfs"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2136,7 +2163,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_keys_event_key_gin" table="eboa.event_keys"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="event_key"/>
@@ -2145,7 +2172,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_name_gin" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2154,7 +2181,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_alerts_validated" table="eboa.event_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="validated"/>
@@ -2162,7 +2189,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_alerts_ingestion_time" table="eboa.event_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="ingestion_time"/>
@@ -2170,7 +2197,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_alerts_generator_gin" table="eboa.event_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator"/>
@@ -2179,7 +2206,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_alerts_notified" table="eboa.event_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="notified"/>
@@ -2187,7 +2214,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_alerts_solved" table="eboa.event_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="solved"/>
@@ -2195,7 +2222,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_alerts_solved_time" table="eboa.event_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="solved_time"/>
@@ -2203,7 +2230,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_alerts_notification_time" table="eboa.event_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="notification_time"/>
@@ -2211,7 +2238,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_alerts_alert_uuid" table="eboa.event_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="alert_uuid"/>
@@ -2219,7 +2246,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_alerts_event_uuid" table="eboa.event_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="event_uuid"/>
@@ -2227,7 +2254,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_alerts_generator" table="eboa.event_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator"/>
@@ -2235,7 +2262,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_alerts_validated" table="eboa.source_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="validated"/>
@@ -2243,7 +2270,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_alerts_ingestion_time" table="eboa.source_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="ingestion_time"/>
@@ -2251,7 +2278,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_alerts_generator_gin" table="eboa.source_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator"/>
@@ -2260,7 +2287,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_alerts_notified" table="eboa.source_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="notified"/>
@@ -2268,7 +2295,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_alerts_solved" table="eboa.source_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="solved"/>
@@ -2276,7 +2303,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_alerts_solved_time" table="eboa.source_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="solved_time"/>
@@ -2284,7 +2311,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_alerts_notification_time" table="eboa.source_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="notification_time"/>
@@ -2292,7 +2319,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_alerts_alert_uuid" table="eboa.source_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="alert_uuid"/>
@@ -2300,7 +2327,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_alerts_source_uuid" table="eboa.source_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="source_uuid"/>
@@ -2308,7 +2335,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_alerts_generator" table="eboa.source_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator"/>
@@ -2316,7 +2343,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_alerts_validated" table="eboa.explicit_ref_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="validated"/>
@@ -2324,7 +2351,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_alerts_ingestion_time" table="eboa.explicit_ref_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="ingestion_time"/>
@@ -2332,7 +2359,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_alerts_generator_gin" table="eboa.explicit_ref_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator"/>
@@ -2341,7 +2368,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_alerts_notified" table="eboa.explicit_ref_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="notified"/>
@@ -2349,7 +2376,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_alerts_solved" table="eboa.explicit_ref_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="solved"/>
@@ -2357,7 +2384,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_alerts_solved_time" table="eboa.explicit_ref_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="solved_time"/>
@@ -2365,7 +2392,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_alerts_notification_time" table="eboa.explicit_ref_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="notification_time"/>
@@ -2373,7 +2400,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_alerts_alert_uuid" table="eboa.explicit_ref_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="alert_uuid"/>
@@ -2381,7 +2408,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_alerts_explicit_ref_uuid" table="eboa.explicit_ref_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="explicit_ref_uuid"/>
@@ -2389,7 +2416,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_alerts_generator" table="eboa.explicit_ref_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator"/>
@@ -2397,7 +2424,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_alert_groups_name" table="eboa.alert_groups"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2405,7 +2432,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_alert_groups_name_gin" table="eboa.alert_groups"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2414,7 +2441,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_alerts_name" table="eboa.alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2422,7 +2449,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_alerts_name_gin" table="eboa.alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2431,7 +2458,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_alerts_severity" table="eboa.alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="severity"/>
@@ -2439,14 +2466,14 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_alerts_alert_group_uuid" table="eboa.alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="alert_group_uuid"/>
 		</idxelement>
 </index>
 
-<table name="reports" layer="0" collapse-mode="2" max-obj-count="22">
+<table name="reports" layers="0" collapse-mode="2" max-obj-count="22" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="940" y="1900"/>
@@ -2511,14 +2538,12 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="report_group_uuid" index="18"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="report_groups_fk" index="1"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
 <index name="idx_report_name" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2526,7 +2551,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_name_gin" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2535,7 +2560,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_generation_mode" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generation_mode"/>
@@ -2543,7 +2568,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_validity_start" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="validity_start"/>
@@ -2551,7 +2576,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_validity_stop" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="validity_stop"/>
@@ -2559,7 +2584,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_triggering_time" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="triggering_time"/>
@@ -2567,7 +2592,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_generation_start" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generation_start"/>
@@ -2575,7 +2600,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_generation_stop" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generation_stop"/>
@@ -2583,7 +2608,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_generation_duration" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="metadata_ingestion_duration"/>
@@ -2591,7 +2616,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_generation_progress" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generation_progress"/>
@@ -2599,7 +2624,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_generator" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator"/>
@@ -2607,7 +2632,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_generator_gin" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator"/>
@@ -2616,7 +2641,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_generator_version" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator_version"/>
@@ -2624,7 +2649,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_generator_version_gin" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator_version"/>
@@ -2633,14 +2658,14 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_generation_error" table="eboa.reports"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generation_error"/>
 		</idxelement>
 </index>
 
-<table name="report_groups" layer="0" collapse-mode="2" max-obj-count="3">
+<table name="report_groups" layers="0" collapse-mode="2" max-obj-count="3" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1340" y="2320"/>
@@ -2662,7 +2687,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </table>
 
 <index name="idx_report_groups_name" table="eboa.report_groups"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2670,7 +2695,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_groups_name_gin" table="eboa.report_groups"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -2678,17 +2703,18 @@ CAUTION: Do not modify this file unless you know what you are doing.
 		</idxelement>
 </index>
 
-<relationship name="report_groups_has_many_reports" type="rel1n" layer="0"
+<relationship name="report_groups_has_many_reports" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#42513f"
 	 src-table="eboa.report_groups"
 	 dst-table="eboa.reports"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<table name="report_event_alerts" layer="0" collapse-mode="2" max-obj-count="2">
+<table name="report_event_alerts" layers="0" collapse-mode="2" max-obj-count="2" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1320" y="1920"/>
@@ -2702,16 +2728,15 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="event_alert_uuid" index="1"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="event_alerts_fk" index="1"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<relationship name="event_alerts_has_many_report_alert_events" type="rel1n" layer="0"
+<relationship name="event_alerts_has_many_report_alert_events" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#f76072"
 	 src-table="eboa.event_alerts"
 	 dst-table="eboa.report_event_alerts"
@@ -2722,7 +2747,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<table name="report_explicit_ref_alerts" layer="0" collapse-mode="2" max-obj-count="2">
+<table name="report_explicit_ref_alerts" layers="0" collapse-mode="2" max-obj-count="2" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1580" y="2240"/>
@@ -2736,23 +2761,22 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="explicit_ref_alert_uuid" index="1"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="explicit_ref_alerts_fk" index="1"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<relationship name="explicit_ref_alerts_has_many_report_explicit_ref_alerts" type="rel1n" layer="0"
+<relationship name="explicit_ref_alerts_has_many_report_explicit_ref_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#0ea7a9"
 	 src-table="eboa.explicit_ref_alerts"
 	 dst-table="eboa.report_explicit_ref_alerts"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<table name="report_source_alerts" layer="0" collapse-mode="2" max-obj-count="2">
+<table name="report_source_alerts" layers="0" collapse-mode="2" max-obj-count="2" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1580" y="2340"/>
@@ -2766,16 +2790,15 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="source_alert_uuid" index="1"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="source_alerts_fk" index="1"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<relationship name="source_alerts_has_many_report_explicit_ref_alerts" type="rel1n" layer="0"
+<relationship name="source_alerts_has_many_report_explicit_ref_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#ccfc96"
 	 src-table="eboa.source_alerts"
 	 dst-table="eboa.report_source_alerts"
@@ -2786,7 +2809,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<table name="report_alerts" layer="0" collapse-mode="2" max-obj-count="14">
+<table name="report_alerts" layers="0" collapse-mode="2" max-obj-count="14" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1320" y="2020"/>
@@ -2828,15 +2851,13 @@ CAUTION: Do not modify this file unless you know what you are doing.
 		<object name="alert_uuid" index="11"/>
 		<object name="report_uuid" index="10"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="alerts_fk" index="2"/>
 		<object name="reports_fk" index="1"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
 <index name="idx_report_alerts_validated" table="eboa.report_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="validated"/>
@@ -2844,7 +2865,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_alerts_ingestion_time" table="eboa.report_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="ingestion_time"/>
@@ -2852,7 +2873,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_alerts_generator_gin" table="eboa.report_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator"/>
@@ -2861,7 +2882,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_alerts_notified" table="eboa.report_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="notified"/>
@@ -2869,7 +2890,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_alerts_solved" table="eboa.report_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="solved"/>
@@ -2877,7 +2898,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_alerts_solved_time" table="eboa.report_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="solved_time"/>
@@ -2885,7 +2906,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_alerts_notification_time" table="eboa.report_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="notification_time"/>
@@ -2893,27 +2914,29 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_alerts_generator" table="eboa.report_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator"/>
 		</idxelement>
 </index>
 
-<relationship name="reports_has_many_report_alerts" type="rel1n" layer="0"
+<relationship name="reports_has_many_report_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#6fb753"
 	 src-table="eboa.reports"
 	 dst-table="eboa.report_alerts"
 	 src-required="false" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="alerts_has_many_report_alerts" type="rel1n" layer="0"
+<relationship name="alerts_has_many_report_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#6c7823"
 	 src-table="eboa.alerts"
 	 dst-table="eboa.report_alerts"
@@ -2924,7 +2947,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<table name="report_statuses" layer="0" collapse-mode="2" max-obj-count="6">
+<table name="report_statuses" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="960" y="2300"/>
@@ -2947,14 +2970,12 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="report_uuid" index="4"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="reports_fk" index="1"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
 <index name="idx_report_status_time_stamp" table="eboa.report_statuses"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="time_stamp"/>
@@ -2962,17 +2983,18 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_status_proc_status" table="eboa.report_statuses"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="status"/>
 		</idxelement>
 </index>
 
-<relationship name="reports_has_many_report_statuses" type="rel1n" layer="0"
+<relationship name="reports_has_many_report_statuses" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#67b89a"
 	 src-table="eboa.reports"
 	 dst-table="eboa.report_statuses"
@@ -2983,7 +3005,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</label>
 </relationship>
 
-<table name="report_texts" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="report_texts" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="620" y="1700"/>
@@ -3004,7 +3026,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="report_doubles" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="report_doubles" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="620" y="1840"/>
@@ -3025,7 +3047,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="report_objects" layer="0" collapse-mode="2" max-obj-count="6">
+<table name="report_objects" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="620" y="2160"/>
@@ -3043,7 +3065,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="report_geometries" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="report_geometries" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="620" y="2300"/>
@@ -3064,7 +3086,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="report_booleans" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="report_booleans" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="620" y="1540"/>
@@ -3085,7 +3107,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</column>
 </table>
 
-<table name="report_timestamps" layer="0" collapse-mode="2" max-obj-count="7">
+<table name="report_timestamps" layers="0" collapse-mode="2" max-obj-count="7" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="620" y="2000"/>
@@ -3107,7 +3129,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </table>
 
 <index name="idx_report_boolean_value" table="eboa.report_booleans"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -3115,7 +3137,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_boolean_name" table="eboa.report_booleans"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -3123,7 +3145,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_text_value" table="eboa.report_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -3131,7 +3153,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_text_name" table="eboa.report_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -3139,7 +3161,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_double_value" table="eboa.report_doubles"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -3147,7 +3169,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_double_name" table="eboa.report_doubles"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -3155,7 +3177,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_timestamp_value" table="eboa.report_timestamps"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -3163,7 +3185,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_timestamp_name" table="eboa.report_timestamps"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -3171,7 +3193,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_object_name" table="eboa.report_objects"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -3179,7 +3201,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_geometry_name" table="eboa.report_geometries"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -3187,7 +3209,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_geometry_value" table="eboa.report_geometries"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gist" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -3195,7 +3217,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_boolean_name_gin" table="eboa.report_booleans"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -3204,7 +3226,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_text_value_gin" table="eboa.report_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="value"/>
@@ -3213,7 +3235,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_text_name_gin" table="eboa.report_texts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -3222,7 +3244,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_double_name_gin" table="eboa.report_doubles"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -3231,7 +3253,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_timestamp_name_gin" table="eboa.report_timestamps"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -3240,7 +3262,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_object_name_gin" table="eboa.report_objects"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -3249,7 +3271,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_geometry_name_gin" table="eboa.report_geometries"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="name"/>
@@ -3257,60 +3279,66 @@ CAUTION: Do not modify this file unless you know what you are doing.
 		</idxelement>
 </index>
 
-<relationship name="reports_has_many_report_booleans" type="rel1n" layer="0"
+<relationship name="reports_has_many_report_booleans" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#94b7e7"
 	 src-table="eboa.reports"
 	 dst-table="eboa.report_booleans"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="reports_has_many_report_texts" type="rel1n" layer="0"
+<relationship name="reports_has_many_report_texts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#75887c"
 	 src-table="eboa.reports"
 	 dst-table="eboa.report_texts"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="reports_has_many_report_doubles" type="rel1n" layer="0"
+<relationship name="reports_has_many_report_doubles" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#2eaee5"
 	 src-table="eboa.reports"
 	 dst-table="eboa.report_doubles"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="reports_has_many_report_timestamps" type="rel1n" layer="0"
+<relationship name="reports_has_many_report_timestamps" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#0d8446"
 	 src-table="eboa.reports"
 	 dst-table="eboa.report_timestamps"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="reports_has_many_report_objects" type="rel1n" layer="0"
+<relationship name="reports_has_many_report_objects" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#e1c2e4"
 	 src-table="eboa.reports"
 	 dst-table="eboa.report_objects"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="reports_has_many_report_geometries" type="rel1n" layer="0"
+<relationship name="reports_has_many_report_geometries" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#493bad"
 	 src-table="eboa.reports"
 	 dst-table="eboa.report_geometries"
@@ -3366,7 +3394,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </constraint>
 
 <index name="idx_source_reported_validity_start" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="reported_validity_start"/>
@@ -3374,7 +3402,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_reported_validity_stop" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="reported_validity_stop"/>
@@ -3382,7 +3410,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_reported_generation_time" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="reported_generation_time"/>
@@ -3390,7 +3418,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_event_alerts_justification" table="eboa.event_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="justification"/>
@@ -3399,7 +3427,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_explicit_ref_alerts_justification" table="eboa.explicit_ref_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="justification"/>
@@ -3408,7 +3436,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_alerts_justification" table="eboa.source_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="justification"/>
@@ -3417,7 +3445,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_report_alerts_justification" table="eboa.report_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="justification"/>
@@ -3426,7 +3454,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_priority" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="priority"/>
@@ -3434,14 +3462,14 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_source_ingestion_completeness" table="eboa.sources"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="ingestion_completeness"/>
 		</idxelement>
 </index>
 
-<table name="annotation_alerts" layer="0" collapse-mode="2" max-obj-count="14">
+<table name="annotation_alerts" layers="0" collapse-mode="2" max-obj-count="14" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1640" y="1580"/>
@@ -3483,15 +3511,13 @@ CAUTION: Do not modify this file unless you know what you are doing.
 		<object name="alert_uuid" index="11"/>
 		<object name="annotation_uuid" index="10"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="alerts_fk" index="2"/>
 		<object name="annotations_fk" index="1"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
 <index name="idx_annotation_alerts_validated" table="eboa.annotation_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="validated"/>
@@ -3499,7 +3525,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_alerts_ingestion_time" table="eboa.annotation_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="ingestion_time"/>
@@ -3507,7 +3533,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_alerts_generator_gin" table="eboa.annotation_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator"/>
@@ -3516,7 +3542,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_alerts_notified" table="eboa.annotation_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="notified"/>
@@ -3524,7 +3550,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_alerts_solved" table="eboa.annotation_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="solved"/>
@@ -3532,7 +3558,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_alerts_solved_time" table="eboa.annotation_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="solved_time"/>
@@ -3540,7 +3566,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_alerts_notification_time" table="eboa.annotation_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="notification_time"/>
@@ -3548,7 +3574,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_alerts_generator" table="eboa.annotation_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="generator"/>
@@ -3556,7 +3582,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_alerts_justification" table="eboa.annotation_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="gin" factor="0">
 		<idxelement use-sorting="false">
 			<column name="justification"/>
@@ -3564,26 +3590,28 @@ CAUTION: Do not modify this file unless you know what you are doing.
 		</idxelement>
 </index>
 
-<relationship name="annotations_has_many_annotation_alerts" type="rel1n" layer="0"
+<relationship name="annotations_has_many_annotation_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#9b1746"
 	 src-table="eboa.annotations"
 	 dst-table="eboa.annotation_alerts"
 	 src-required="true" dst-required="false"/>
 
-<relationship name="alerts_has_many_annotation_alerts" type="rel1n" layer="0"
+<relationship name="alerts_has_many_annotation_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#ea2f5a"
 	 src-table="eboa.alerts"
 	 dst-table="eboa.annotation_alerts"
 	 src-required="true" dst-required="false"/>
 
 <index name="idx_annotation_alerts_alert_uuid" table="eboa.annotation_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="alert_uuid"/>
@@ -3591,14 +3619,14 @@ CAUTION: Do not modify this file unless you know what you are doing.
 </index>
 
 <index name="idx_annotation_alerts_annotation_uuid" table="eboa.annotation_alerts"
-	 concurrent="false" unique="false" fast-update="false" buffering="false"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
 	 index-type="btree" factor="0">
 		<idxelement use-sorting="false">
 			<column name="annotation_uuid"/>
 		</idxelement>
 </index>
 
-<table name="report_annotation_alerts" layer="0" collapse-mode="2" max-obj-count="2">
+<table name="report_annotation_alerts" layers="0" collapse-mode="2" max-obj-count="2" z-value="0">
 	<schema name="eboa"/>
 	<role name="eboa"/>
 	<position x="1600" y="2140"/>
@@ -3612,16 +3640,15 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="annotation_alert_uuid" index="1"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="annotation_alerts_fk" index="1"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<relationship name="annotation_alerts_has_many_report_annotation_alerts" type="rel1n" layer="0"
+<relationship name="annotation_alerts_has_many_report_annotation_alerts" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#d09d48"
 	 src-table="eboa.annotation_alerts"
 	 dst-table="eboa.report_annotation_alerts"

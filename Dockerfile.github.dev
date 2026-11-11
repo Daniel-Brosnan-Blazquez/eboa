@@ -3,10 +3,13 @@ FROM rockylinux:9
 
 ARG REPOSITORY_URI
 ARG GITHUB_BRANCH
+ARG UID_HOST_USER=1000
+ARG GID_HOST_USER=1000
 
 USER root
 
-RUN useradd -m -r boa
+RUN groupadd --gid "${GID_HOST_USER}" boa \
+    && useradd -m --uid "${UID_HOST_USER}" --gid boa boa
 
 RUN yum install -y epel-release
 
@@ -53,7 +56,7 @@ RUN mkdir /metrics_to_publish
 RUN mkdir /eboa
 
 # Change ownership to the boa user
-RUN chown -R boa /log /scripts /resources_path /schemas /datamodel /rboa_archive /metrics /metrics_to_publish /eboa
+RUN chown -R boa:boa /log /scripts /resources_path /schemas /datamodel /rboa_archive /metrics /metrics_to_publish /eboa
 
 # Create a shared folder for python packages
 RUN mkdir /usr/local/python-packages
@@ -68,9 +71,10 @@ ENV PATH="/home/boa/bin:${PATH}"
 
 USER boa
 
-# Install EBOA packages
-RUN git clone --branch ${GITHUB_BRANCH} ${REPOSITORY_URI}
+# Fetch the branch selected by GitHub Actions.
+RUN git clone --branch ${GITHUB_BRANCH} ${REPOSITORY_URI} /eboa
 
+# Install EBOA packages
 RUN pip3 install --use-pep517 --target=/usr/local/python-packages "/eboa/src[tests]"
 
 # Copy EBOA configurations

@@ -1,0 +1,118 @@
+# Base the image on Rocky Linux (Red hat compatible)
+FROM rockylinux:9
+
+USER root
+
+RUN useradd -m -r boa
+
+RUN yum install -y epel-release
+
+RUN yum install --allowerasing -y python3 \
+    python3-pip \
+    python3-tkinter \
+    python3-devel \
+    npm \
+    chromium \
+    chromedriver \
+    make \
+    which \
+    p7zip \
+    unzip \
+    less \
+    cronie \
+    libcurl \
+    libcurl-devel \
+    postgresql-devel \
+    postgresql \
+    openssl \
+    docker \
+    procps \
+    glibc-langpack-en \
+    redhat-rpm-config
+
+RUN yum install -y ruby \
+    rubygem-bundler \
+    ruby-devel
+
+RUN yum install -y git
+
+RUN pip3 install wheel
+    
+# Create folders for BOA
+RUN mkdir /log
+RUN mkdir /scripts
+RUN mkdir /resources_path
+RUN mkdir /schemas
+RUN mkdir /datamodel
+RUN mkdir /rboa_archive
+RUN mkdir /metrics
+RUN mkdir /metrics_to_publish
+RUN mkdir /eboa
+
+# Change ownership to the boa user
+RUN chown -R boa /log /scripts /resources_path /schemas /datamodel /rboa_archive /metrics /metrics_to_publish /eboa
+
+# Create a shared folder for python packages
+RUN mkdir /usr/local/python-packages
+RUN chown -R boa:boa /usr/local/python-packages
+ENV PYTHONPATH=/usr/local/python-packages
+
+# Add path to the binaries installed by pip to PATH
+ENV PATH="/usr/local/python-packages/bin:${PATH}"
+
+# Add path to the binaries installed by ruby in the home of the boa user to PATH
+ENV PATH="/home/boa/bin:${PATH}"
+
+USER boa
+
+# Use the current local checkout, including uncommitted changes.
+COPY --chown=boa:boa src /eboa/src
+
+# Install EBOA packages
+RUN pip3 install --use-pep517 --target=/usr/local/python-packages "/eboa/src[tests]"
+
+# Link EBOA configurations
+RUN ln -s /eboa/src/config/* /resources_path/
+
+# Link EBOA scripts
+RUN ln -s /eboa/src/scripts/* /scripts/
+
+# Link EBOA ingestion chain
+RUN ln -s /eboa/src/eboa/triggering/eboa_triggering.py /scripts/eboa_triggering.py
+RUN ln -s /eboa/src/eboa/ingestion/eboa_ingestion.py /scripts/eboa_ingestion.py
+
+# Link EBOA data models
+RUN ln -s /eboa/src/datamodel/eboa_data_model.sql /datamodel/
+RUN ln -s /eboa/src/datamodel/sboa_data_model.sql /datamodel/
+RUN ln -s /eboa/src/datamodel/uboa_data_model.sql /datamodel/
+
+# Link EBOA schemas
+RUN ln -s /eboa/src/schemas/* /schemas/
+
+# Link RBOA reporting chain
+RUN ln -s /eboa/src/rboa/triggering/rboa_triggering.py /scripts/rboa_triggering.py
+RUN ln -s /eboa/src/rboa/reporting/rboa_reporting.py /scripts/rboa_reporting.py
+
+# Link SBOA scheduler chain
+RUN ln -s /eboa/src/sboa/scheduler/boa_scheduler.py /scripts/boa_scheduler.py
+RUN ln -s /eboa/src/sboa/scheduler/boa_execute_triggering.py /scripts/boa_execute_triggering.py
+
+# Environment Variables for BOA
+ENV EBOA_RESOURCES_PATH /resources_path
+ENV EBOA_LOG_PATH /log
+ENV EBOA_SCHEMAS_PATH /schemas
+ENV LC_ALL en_US.utf-8
+ENV LANG en_US.utf-8
+ENV PATH="${PATH}:/scripts"
+ENV RBOA_ARCHIVE_PATH="/rboa_archive"
+
+# Add path to the scripts installed by pip in the home of the boa user to PATH
+ENV PATH="${PATH}:/usr/local/python-packages/bin"
+
+# expose port
+EXPOSE 5001
+
+# Copy the environment variables to a file for later use of cron
+RUN declare -p | grep -Ev 'BASHOPTS|BASH_VERSINFO|EUID|PPID|SHELLOPTS|UID' > /resources_path/container.env
+
+CMD ["/bin/bash", "-c", "/scripts/start_eboa.sh"]

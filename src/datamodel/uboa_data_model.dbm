@@ -1,26 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
 CAUTION: Do not modify this file unless you know what you are doing.
-         Unexpected results may occur if the code is changed deliberately.
+ Unexpected results may occur if the code is changed deliberately.
 -->
-<dbmodel pgmodeler-ver="0.9.3" use-changelog="false" author="John Bradley Valdenebro" last-position="0,0" last-zoom="0.95" max-obj-count="8"
-	 default-owner="postgres">
+<dbmodel pgmodeler-ver="1.2.3" use-changelog="false" max-obj-count="8"
+	 gen-disabled-objs-code="false" show-sys-schemas-rects="true"
+	 last-position="0,0" last-zoom="1"
+	 default-owner="postgres"
+	 layers="Default,"
+	 active-layers=""
+	 layer-name-colors="#000000"
+	 layer-rect-colors="#b4b4b4"
+	 show-layer-names="false" show-layer-rects="false">
 <role name="uboa"
-      inherit="true"
-      login="true">
+ inherit="true"
+ login="true">
 </role>
 
 <database name="uboadb" is-template="false" allow-conns="true">
 </database>
 
-<schema name="public" layer="0" fill-color="#e1e1e1" sql-disabled="true">
+<schema name="public" layers="0" fill-color="#e1e1e1" name-color="#000000" sql-disabled="true">
 </schema>
 
-<schema name="uboa" layer="0" fill-color="#e1e1e1">
+<schema name="uboa" layers="0" fill-color="#e1e1e1" name-color="#000000">
 	<role name="uboa"/>
 </schema>
 
-<table name="users" layer="0" collapse-mode="2" max-obj-count="15" z-value="0">
+<table name="users" layers="0" collapse-mode="2" max-obj-count="15" z-value="0">
 	<schema name="uboa"/>
 	<role name="uboa"/>
 	<position x="520" y="100"/>
@@ -77,7 +84,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="roles" layer="0" collapse-mode="2" max-obj-count="3" z-value="0">
+<table name="roles" layers="0" collapse-mode="2" max-obj-count="3" z-value="0">
 	<schema name="uboa"/>
 	<role name="uboa"/>
 	<position x="900" y="240"/>
@@ -98,7 +105,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="roles_users" layer="0" collapse-mode="2" max-obj-count="3" z-value="0">
+<table name="roles_users" layers="0" collapse-mode="2" max-obj-count="3" z-value="0">
 	<schema name="uboa"/>
 	<role name="uboa"/>
 	<position x="880" y="100"/>
@@ -110,7 +117,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="configurations" layer="0" collapse-mode="2" max-obj-count="8" z-value="0">
+<table name="configurations" layers="0" collapse-mode="2" max-obj-count="8" z-value="0">
 	<schema name="uboa"/>
 	<role name="uboa"/>
 	<position x="920" y="540"/>
@@ -139,33 +146,33 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="user_uuid" index="6"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="users_fk" index="2"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<relationship name="roles_has_many_roles_users" type="rel1n" layer="0"
+<relationship name="roles_has_many_roles_users" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#4830d1"
 	 src-table="uboa.roles"
 	 dst-table="uboa.roles_users"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="users_has_many_roles_users" type="rel1n" layer="0"
+<relationship name="users_has_many_roles_users" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#684e2f"
 	 src-table="uboa.users"
 	 dst-table="uboa.roles_users"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<table name="configurations_users" layer="0" collapse-mode="2" max-obj-count="3" z-value="0">
+<table name="configurations_users" layers="0" collapse-mode="2" max-obj-count="3" z-value="0">
 	<schema name="uboa"/>
 	<role name="uboa"/>
 	<position x="840" y="400"/>
@@ -180,34 +187,34 @@ CAUTION: Do not modify this file unless you know what you are doing.
 		<object name="configuration_uuid" index="2"/>
 		<object name="user_uuid" index="1"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="configurations_fk" index="1"/>
 		<object name="users_fk" index="0"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<relationship name="users_has_many_configurations_users" type="rel1n" layer="0"
+<relationship name="users_has_many_configurations_users" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#88ed48"
 	 src-table="uboa.users"
 	 dst-table="uboa.configurations_users"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="configurations_has_many_configurations_users" type="rel1n" layer="0"
+<relationship name="configurations_has_many_configurations_users" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#1f978a"
 	 src-table="uboa.configurations"
 	 dst-table="uboa.configurations_users"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<table name="configuration_changes" layer="0" collapse-mode="2" max-obj-count="6" z-value="0">
+<table name="configuration_changes" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
 	<schema name="uboa"/>
 	<role name="uboa"/>
 	<position x="500" y="540"/>
@@ -227,36 +234,37 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<customidxs object-type="column">
 		<object name="configuration_uuid" index="3"/>
 	</customidxs>
-
 	<customidxs object-type="constraint">
 		<object name="configurations_fk" index="0"/>
-	</customidxs>
-</table>
+	</customidxs></table>
 
-<relationship name="configurations_has_many_configuration_changes" type="rel1n" layer="0"
+<relationship name="configurations_has_many_configuration_changes" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#125bfa"
 	 src-table="uboa.configurations"
 	 dst-table="uboa.configuration_changes"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="users_has_many_configuration_changes" type="rel1n" layer="0"
+<relationship name="users_has_many_configuration_changes" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#f98553"
 	 src-table="uboa.users"
 	 dst-table="uboa.configuration_changes"
 	 src-required="true" dst-required="false"
 	del-action="CASCADE"/>
 
-<relationship name="users_creates_many_configurations" type="rel1n" layer="0"
+<relationship name="users_creates_many_configurations" type="rel1n" layers="0"
 	 src-col-pattern="{sc}"
 	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
 	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
 	 custom-color="#7ce9c2"
 	 src-table="uboa.users"
 	 dst-table="uboa.configurations"

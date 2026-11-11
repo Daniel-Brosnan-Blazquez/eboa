@@ -105,7 +105,7 @@ EBOA is architected to robustly digest multiple inputs in parallel while ensurin
 - **Thread-Safe Database Access**: 
   - Thread-safe database sessions via `scoped_session(Session)` for each ingestion process
   - Isolated database connections prevent session conflicts
-  - PostgreSQL configured for high-concurrency scenarios (`max_connections=5000`, `max_locks_per_transaction=5000`)
+  - PostgreSQL configured with `max_connections=100` and `max_locks_per_transaction=128`
 
 - **Parallel Ingestion Limits**:
   - Configurable `MAXIMUM_PARALLEL_INGESTIONS` parameter controls concurrent load
@@ -416,6 +416,33 @@ https://github.com/Daniel-Brosnan-Blazquez/s1boa
 https://github.com/Daniel-Brosnan-Blazquez/s2boa
 https://github.com/Daniel-Brosnan-Blazquez/s3boa
 https://github.com/Daniel-Brosnan-Blazquez/bankboa
+
+## Running tests locally ##
+
+With Docker and Docker Compose installed, run the full suite from the repository root:
+
+```bash
+export UID_HOST_USER=$(id -u)
+export GID_HOST_USER=$(id -g)
+docker compose -f compose_dev.yml up --build --abort-on-container-exit --exit-code-from eboa
+```
+
+Both Compose files pass `UID_HOST_USER` and `GID_HOST_USER` to their Dockerfiles to set the `boa` user's UID and primary group GID. Both default to `1000` when unset. Rebuild the image after changing these values.
+
+`compose_dev.yml` builds `Dockerfile.dev` from the current local `src` directory, including uncommitted changes. GitHub Actions uses `compose_github_dev.yml` and `Dockerfile.github.dev`, which clones the selected repository and branch. Rebuild after changing the source. No GitHub repository or branch variables are needed. The test container waits for PostgreSQL, initializes the EBOA, SBOA and UBOA databases, then runs `tests/` and `eboa/ingestions`. The command returns the test exit status.
+
+To run a specific test file instead:
+
+```bash
+docker compose -f compose_dev.yml build eboa
+docker compose -f compose_dev.yml run --rm eboa -vv tests/test_query.py
+```
+
+The databases belong to a separate Compose project, use passwordless access within its network, and expose no host ports. Each test run resets these test databases. Remove the containers and database volumes when finished:
+
+```bash
+docker compose -f compose_dev.yml down -v
+```
 
 ## Integrations ##
 
