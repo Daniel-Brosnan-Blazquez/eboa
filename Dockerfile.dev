@@ -1,9 +1,13 @@
 # Base the image on Rocky Linux (Red hat compatible)
 FROM rockylinux:9
 
+ARG UID_HOST_USER=1000
+ARG GID_HOST_USER=1000
+
 USER root
 
-RUN useradd -m -r boa
+RUN groupadd --gid "${GID_HOST_USER}" boa \
+    && useradd -m --uid "${UID_HOST_USER}" --gid boa boa
 
 RUN yum install -y epel-release
 
@@ -36,7 +40,11 @@ RUN yum install -y ruby \
 
 RUN yum install -y git
 
-RUN pip3 install wheel
+# Editable installs use the virtual environment's site-packages so Python
+# processes the source-path .pth file at startup.
+RUN python3 -m venv /usr/local/eboa-venv
+ENV PATH="/usr/local/eboa-venv/bin:${PATH}"
+RUN python3 -m pip install --upgrade pip wheel
     
 # Create folders for BOA
 RUN mkdir /log
@@ -50,15 +58,7 @@ RUN mkdir /metrics_to_publish
 RUN mkdir /eboa
 
 # Change ownership to the boa user
-RUN chown -R boa /log /scripts /resources_path /schemas /datamodel /rboa_archive /metrics /metrics_to_publish /eboa
-
-# Create a shared folder for python packages
-RUN mkdir /usr/local/python-packages
-RUN chown -R boa:boa /usr/local/python-packages
-ENV PYTHONPATH=/usr/local/python-packages
-
-# Add path to the binaries installed by pip to PATH
-ENV PATH="/usr/local/python-packages/bin:${PATH}"
+RUN chown -R boa /log /scripts /resources_path /schemas /datamodel /rboa_archive /metrics /metrics_to_publish /eboa /usr/local/eboa-venv
 
 # Add path to the binaries installed by ruby in the home of the boa user to PATH
 ENV PATH="/home/boa/bin:${PATH}"
@@ -67,47 +67,43 @@ USER boa
 
 # Use the current local checkout, including uncommitted changes.
 COPY --chown=boa:boa src /eboa/src
+COPY --chown=boa:boa pyproject.toml MANIFEST.in README.md LICENSE AUTHORS /eboa/
+COPY --chown=boa:boa doc/publishing.md /eboa/doc/publishing.md
+COPY --chown=boa:boa tools/check_distribution.py /eboa/tools/check_distribution.py
+COPY --chown=boa:boa tools/check_installed_resources.py /eboa/tools/check_installed_resources.py
 
-# Install EBOA packages
-RUN pip3 install --use-pep517 --target=/usr/local/python-packages "/eboa/src[tests]"
+# Import EBOA and RBOA from /eboa/src, including the local Compose bind mount.
+RUN python3 -m pip install --use-pep517 --editable "/eboa[tests]"
 
 # Link EBOA configurations
-RUN ln -s /eboa/src/config/* /resources_path/
+RUN ln -s /eboa/src/eboa/config/* /resources_path/
 
 # Link EBOA scripts
-RUN ln -s /eboa/src/scripts/* /scripts/
+RUN ln -s /eboa/src/eboa/scripts/* /scripts/
 
 # Link EBOA ingestion chain
 RUN ln -s /eboa/src/eboa/triggering/eboa_triggering.py /scripts/eboa_triggering.py
 RUN ln -s /eboa/src/eboa/ingestion/eboa_ingestion.py /scripts/eboa_ingestion.py
 
 # Link EBOA data models
-RUN ln -s /eboa/src/datamodel/eboa_data_model.sql /datamodel/
-RUN ln -s /eboa/src/datamodel/sboa_data_model.sql /datamodel/
-RUN ln -s /eboa/src/datamodel/uboa_data_model.sql /datamodel/
+RUN ln -s /eboa/src/eboa/datamodel/eboa_data_model.sql /datamodel/
 
 # Link EBOA schemas
-RUN ln -s /eboa/src/schemas/* /schemas/
+RUN ln -s /eboa/src/eboa/schemas/* /schemas/
 
-# Link RBOA reporting chain
+# RBOA reporting commands
 RUN ln -s /eboa/src/rboa/triggering/rboa_triggering.py /scripts/rboa_triggering.py
 RUN ln -s /eboa/src/rboa/reporting/rboa_reporting.py /scripts/rboa_reporting.py
-
-# Link SBOA scheduler chain
-RUN ln -s /eboa/src/sboa/scheduler/boa_scheduler.py /scripts/boa_scheduler.py
-RUN ln -s /eboa/src/sboa/scheduler/boa_execute_triggering.py /scripts/boa_execute_triggering.py
 
 # Environment Variables for BOA
 ENV EBOA_RESOURCES_PATH /resources_path
 ENV EBOA_LOG_PATH /log
 ENV EBOA_SCHEMAS_PATH /schemas
+ENV RBOA_ARCHIVE_PATH /rboa_archive
 ENV LC_ALL en_US.utf-8
 ENV LANG en_US.utf-8
-ENV PATH="${PATH}:/scripts"
-ENV RBOA_ARCHIVE_PATH="/rboa_archive"
-
-# Add path to the scripts installed by pip in the home of the boa user to PATH
-ENV PATH="${PATH}:/usr/local/python-packages/bin"
+# Prefer source-linked commands over the copies installed by pip.
+ENV PATH="/scripts:${PATH}"
 
 # expose port
 EXPOSE 5001

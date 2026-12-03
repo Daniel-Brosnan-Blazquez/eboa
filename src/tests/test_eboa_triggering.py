@@ -190,8 +190,16 @@ class TestEboaIngestion(unittest.TestCase):
 
         assert len(sources) == 1
 
-        relevant_source_status = [status for status in sources[0].statuses if status.log == "The triggered command associated to the source file with name DEC_F_RECS_NOT_VALID_VALIDITY.xml ended unexpectedly with the following errors:\nThe ingestion of the file DEC_F_RECS_NOT_VALID_VALIDITY.xml has failed for the DIM signature RECEIVED_FILES_BY_DEC using the processor ingestion_dec.py with status: WRONG_SOURCE_PERIOD\n"]
+        # Warning message from shape.py polutes log:
+        # /usr/local/python-packages/geoalchemy2/shape.py:11: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+        # The check is going to temporarily be checked differently to avoid the warning message. The check is going to be removed in future versions of the test.
+        # relevant_source_status = [status for status in sources[0].statuses if status.log == "The triggered command associated to the source file with name DEC_F_RECS_NOT_VALID_VALIDITY.xml ended unexpectedly with the following errors:\nThe ingestion of the file DEC_F_RECS_NOT_VALID_VALIDITY.xml has failed for the DIM signature RECEIVED_FILES_BY_DEC using the processor ingestion_dec.py with status: WRONG_SOURCE_PERIOD\n"]
+        relevant_source_status = [status for status in sources[0].statuses if "The triggered command associated to the source file with name DEC_F_RECS_NOT_VALID_VALIDITY.xml ended unexpectedly with the following errors:" in status.log]
 
+        assert len(relevant_source_status) == 1
+
+        relevant_source_status = [status for status in sources[0].statuses if "The ingestion of the file DEC_F_RECS_NOT_VALID_VALIDITY.xml has failed for the DIM signature RECEIVED_FILES_BY_DEC using the processor ingestion_dec.py with status: WRONG_SOURCE_PERIOD\n" in status.log]
+        
         assert len(relevant_source_status) == 1
 
         sources = self.query.get_sources(names = {"filter": "DEC_F_RECS_NOT_VALID_VALIDITY.xml", "op": "=="},

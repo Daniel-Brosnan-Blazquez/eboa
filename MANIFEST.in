@@ -1,0 +1,10 @@
+include README.md LICENSE AUTHORS
+include doc/publishing.md tools/check_distribution.py tools/check_installed_resources.py
+recursive-include src/eboa/config *.json *.xml
+recursive-include src/eboa/schemas *.json *.xsd
+recursive-include src/eboa/datamodel *.sql *.dbm
+include src/eboa/cron/boa_cron
+prune src/tests
+prune src/examples
+prune src/eboa/ingestions/ingestion_dec/tests
+global-exclude __pycache__ *.py[cod] .*.swp

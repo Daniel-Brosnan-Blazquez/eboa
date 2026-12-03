@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Script for initializing UBOA environment (scheduler)
+Helpers for executing BOA environment initialization commands
 
 Written by Daniel Brosnan Blázquez
 
-module uboa
+module eboa
 """
 # Import python utilities
 import shlex

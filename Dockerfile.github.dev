@@ -42,7 +42,10 @@ RUN yum install -y ruby \
 
 RUN yum install -y git
 
-RUN pip3 install wheel
+# Install the GitHub test environment in a virtual environment.
+RUN python3 -m venv /usr/local/eboa-venv
+ENV PATH="/usr/local/eboa-venv/bin:${PATH}"
+RUN python3 -m pip install --upgrade pip wheel
     
 # Create folders for BOA
 RUN mkdir /log
@@ -56,15 +59,7 @@ RUN mkdir /metrics_to_publish
 RUN mkdir /eboa
 
 # Change ownership to the boa user
-RUN chown -R boa:boa /log /scripts /resources_path /schemas /datamodel /rboa_archive /metrics /metrics_to_publish /eboa
-
-# Create a shared folder for python packages
-RUN mkdir /usr/local/python-packages
-RUN chown -R boa:boa /usr/local/python-packages
-ENV PYTHONPATH=/usr/local/python-packages
-
-# Add path to the binaries installed by pip to PATH
-ENV PATH="/usr/local/python-packages/bin:${PATH}"
+RUN chown -R boa:boa /log /scripts /resources_path /schemas /datamodel /rboa_archive /metrics /metrics_to_publish /eboa /usr/local/eboa-venv
 
 # Add path to the binaries installed by ruby in the home of the boa user to PATH
 ENV PATH="/home/boa/bin:${PATH}"
@@ -74,46 +69,38 @@ USER boa
 # Fetch the branch selected by GitHub Actions.
 RUN git clone --branch ${GITHUB_BRANCH} ${REPOSITORY_URI} /eboa
 
-# Install EBOA packages
-RUN pip3 install --use-pep517 --target=/usr/local/python-packages "/eboa/src[tests]"
+# Install a regular EBOA package from the branch selected by GitHub Actions.
+RUN python3 -m pip install --use-pep517 "/eboa[tests]"
 
 # Copy EBOA configurations
-RUN cp /eboa/src/config/* /resources_path
+RUN cp /eboa/src/eboa/config/* /resources_path
 
 # Copy EBOA scripts
-RUN cp /eboa/src/scripts/* /scripts
+RUN cp /eboa/src/eboa/scripts/* /scripts
 
 # Copy EBOA ingestion chain
 RUN cp /eboa/src/eboa/triggering/eboa_triggering.py /scripts/eboa_triggering.py
 RUN cp /eboa/src/eboa/ingestion/eboa_ingestion.py /scripts/eboa_ingestion.py
 
 # Copy EBOA data models
-RUN cp /eboa/src/datamodel/eboa_data_model.sql /datamodel
-RUN cp /eboa/src/datamodel/sboa_data_model.sql /datamodel
-RUN cp /eboa/src/datamodel/uboa_data_model.sql /datamodel
+RUN cp /eboa/src/eboa/datamodel/eboa_data_model.sql /datamodel
 
 # Copy EBOA schemas
-RUN cp /eboa/src/schemas/* /schemas
+RUN cp /eboa/src/eboa/schemas/* /schemas
 
-# Copy RBOA reporting chain
+# RBOA reporting commands
 RUN cp /eboa/src/rboa/triggering/rboa_triggering.py /scripts/rboa_triggering.py
 RUN cp /eboa/src/rboa/reporting/rboa_reporting.py /scripts/rboa_reporting.py
-
-# Copy SBOA scheduler chain
-RUN cp /eboa/src/sboa/scheduler/boa_scheduler.py /scripts/boa_scheduler.py
-RUN cp /eboa/src/sboa/scheduler/boa_execute_triggering.py /scripts/boa_execute_triggering.py
 
 # Environment Variables for BOA
 ENV EBOA_RESOURCES_PATH /resources_path
 ENV EBOA_LOG_PATH /log
 ENV EBOA_SCHEMAS_PATH /schemas
+ENV RBOA_ARCHIVE_PATH /rboa_archive
 ENV LC_ALL en_US.utf-8
 ENV LANG en_US.utf-8
+# Use installed package commands; keep the supporting scripts available.
 ENV PATH="${PATH}:/scripts"
-ENV RBOA_ARCHIVE_PATH="/rboa_archive"
-
-# Add path to the scripts installed by pip in the home of the boa user to PATH
-ENV PATH="${PATH}:/usr/local/python-packages/bin"
 
 # expose port
 EXPOSE 5001

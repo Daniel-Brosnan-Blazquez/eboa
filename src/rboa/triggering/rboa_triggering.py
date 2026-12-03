@@ -16,7 +16,8 @@ import shlex
 from subprocess import Popen, PIPE
 
 # Import engine functions
-from eboa.engine.functions import get_resources_path, get_schemas_path
+from eboa.engine.functions import get_resources_path
+from rboa.resources import config_path, schema_path
 
 # Import xml parser
 from lxml import etree
@@ -43,21 +44,21 @@ logger = logging_module.logger
 on_going_ingestions_folder = get_resources_path() + "/on_going_ingestions/"
 
 def get_reporting_conf():
-    schema_path = get_schemas_path() + "/reporting_generators_schema.xsd"
-    parsed_schema = etree.parse(schema_path)
+    reporting_schema_path = schema_path("reporting_generators_schema.xsd")
+    parsed_schema = etree.parse(reporting_schema_path)
     schema = etree.XMLSchema(parsed_schema)
     # Get configuration
     try:
-        reporting_xml = etree.parse(get_resources_path() + "/reporting_generators.xml")
+        reporting_xml = etree.parse(config_path("reporting_generators.xml"))
     except etree.XMLSyntaxError as e:
-        log = "The reporting configuration file ({}) cannot be read".format(get_resources_path() + "/reporting_generators.xml")
+        log = "The reporting configuration file ({}) cannot be read".format(config_path("reporting_generators.xml"))
         logger.error(log)
         raise ReportingConfigCannotBeRead(log)
     # end try
 
     valid = schema.validate(reporting_xml)
     if not valid:
-        log = "The reporting configuration file ({}) does not pass the schema ({})".format(get_resources_path() + "/reporting_generators.xml", get_schemas_path() + "/reporting_generators_schema.xsd")
+        log = "The reporting configuration file ({}) does not pass the schema ({})".format(config_path("reporting_generators.xml"), schema_path("reporting_generators_schema.xsd"))
         logger.error(log)
         raise ReportingConfigDoesNotPassSchema(log)
     # end if

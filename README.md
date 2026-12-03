@@ -79,7 +79,7 @@ EBOA provides comprehensive capabilities for managing data throughout its lifecy
 
 EBOA implements a sophisticated input orchestration system that manages the ingestion of data from multiple external sources in parallel while maintaining strict data consistency. The system provides intelligent file-based triggering, concurrent processing, and robust synchronization mechanisms to handle high-volume, multi-source data ingestion scenarios. The image bellow summarizes the input orchestration process (note that BOA relies in other components like [DEC](https://github.com/borjalopezfernandez/dec), [ORC](https://github.com/borjalopezfernandez/dec) and [minArc](https://github.com/borjalopezfernandez/minarc) for providing the complete orchestration strategy).
 
-![BOA Ingestion Strategy Diagram](doc/fig/boa_ingestion_strategy.png)
+![BOA Ingestion Strategy Diagram](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/boa_ingestion_strategy.png)
 
 #### Triggering Mechanism ####
 
@@ -182,7 +182,7 @@ Once the context is ready, events and annotations are bulk-inserted. Depending o
 
 After deprecated data has been removed, EBOA processes counter updates, writes the final ingestion status, and commits the transaction. The image bellow summarizes that end-to-end path from operation input to finalized visible data.
 
-![Ingestion flow diagram](doc/fig/ingestion_flow.png)
+![Ingestion flow diagram](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/ingestion_flow.png)
 
 #### Insertion Methods ####
 
@@ -196,15 +196,15 @@ These methods apply to all events and annotations linked to gauges associated wi
 
 - **insert_and_erase**: Applies INSERT_and_ERASE logic to all events linked to all gauges associated with the DIM signature.
 
-  ![insert_and_erase Method](doc/fig/insert_and_erase.png)
+  ![insert_and_erase Method](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/insert_and_erase.png)
 
 - **insert_and_erase_with_priority**: Same as insert_and_erase but using priority values to determine data relevance.
 
-  ![insert_and_erase_with_priority Method](doc/fig/insert_and_erase_with_priority.png)
+  ![insert_and_erase_with_priority Method](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/insert_and_erase_with_priority.png)
 
 - **insert_and_erase_with_equal_or_lower_priority**: Similar to insert_and_erase_with_priority with specific priority handling.
 
-  ![insert_and_erase_with_equal_or_lower_priority Method](doc/fig/insert_and_erase_with_equal_or_lower_priority.png)
+  ![insert_and_erase_with_equal_or_lower_priority Method](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/insert_and_erase_with_equal_or_lower_priority.png)
 
 ###### Key Behavioral Differences ######
 
@@ -220,31 +220,31 @@ Note: these methods are applied if at operation level the mode of insertion is c
 
 - **SIMPLE_UPDATE**: All events are inserted without any filtering or removal.
 
-  ![SIMPLE_UPDATE Method](doc/fig/SIMPLE_UPDATE.png)
+  ![SIMPLE_UPDATE Method](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/SIMPLE_UPDATE.png)
 
 - **INSERT_and_ERASE**: Events are inserted but initially flagged as not visible. The system keeps only events with the greatest generation time within the source's validity period, removing or splitting others as needed.
 
-  ![INSERT_and_ERASE Method](doc/fig/INSERT_and_ERASE.png)
+  ![INSERT_and_ERASE Method](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/INSERT_and_ERASE.png)
 
 - **INSERT_and_ERASE_with_EQUAL_or_LOWER_PRIORITY**: INSERT_and_ERASE with specific priority comparison logic.
 
-  ![INSERT_and_ERASE_with_EQUAL_or_LOWER_PRIORITY Method](doc/fig/INSERT_and_ERASE_with_EQUAL_or_LOWER_PRIORITY.png)
+  ![INSERT_and_ERASE_with_EQUAL_or_LOWER_PRIORITY Method](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/INSERT_and_ERASE_with_EQUAL_or_LOWER_PRIORITY.png)
 
 - **INSERT_and_ERASE_with_PRIORITY**: Same as INSERT_and_ERASE, but uses priority values for source relevance.
 
-  ![INSERT_and_ERASE_with_PRIORITY Method](doc/fig/INSERT_and_ERASE_with_PRIORITY.png)
+  ![INSERT_and_ERASE_with_PRIORITY Method](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/INSERT_and_ERASE_with_PRIORITY.png)
 
 - **INSERT_and_ERASE_per_EVENT**: Similar to INSERT_and_ERASE, but the validity period is determined per individual event rather than the source.
 
-  ![INSERT_and_ERASE_per_EVENT Method](doc/fig/INSERT_and_ERASE_per_EVENT.png)
+  ![INSERT_and_ERASE_per_EVENT Method](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/INSERT_and_ERASE_per_EVENT.png)
 
 - **INSERT_and_ERASE_per_EVENT_with_PRIORITY**: Combines per-event validity checking with priority-based selection.
 
-  ![INSERT_and_ERASE_per_EVENT_with_PRIORITY Method](doc/fig/INSERT_and_ERASE_per_EVENT_with_PRIORITY.png)
+  ![INSERT_and_ERASE_per_EVENT_with_PRIORITY Method](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/INSERT_and_ERASE_per_EVENT_with_PRIORITY.png)
 
 - **INSERT_and_ERASE_INTERSECTED_EVENTS_with_PRIORITY**: Handles intersecting events with priority considerations.
 
-  ![INSERT_and_ERASE_INTERSECTED_EVENTS_with_PRIORITY Method](doc/fig/INSERT_and_ERASE_INTERSECTED_EVENTS_with_PRIORITY.png)
+  ![INSERT_and_ERASE_INTERSECTED_EVENTS_with_PRIORITY Method](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/INSERT_and_ERASE_INTERSECTED_EVENTS_with_PRIORITY.png)
 
 - **EVENT_KEYS**: Events are inserted but flagged as not visible. Keeps events with the same event key and DIM signature that have the greatest generation time.
 
@@ -264,7 +264,7 @@ Note: these methods are applied if at operation level the mode of insertion is c
 
 ###### Use Case: Multi-Source Timeline Completeness ######
 
-![Timeline Completeness Strategy](doc/fig/timeline_completeness_strategy.png)
+![Timeline Completeness Strategy](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/timeline_completeness_strategy.png)
 
 A practical example is determining completeness between planned mission timelines from different sources:
 
@@ -328,7 +328,7 @@ The main entities managed by EBOA are:
 
 The EBOA data model defines complex relationships between entities:
 
-![EBOA Data Model Diagram](doc/fig/eboadb.png)
+![EBOA Data Model Diagram](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/eboadb.png)
 
 Key relationships include:
 
@@ -343,7 +343,7 @@ Key relationships include:
 
 One of EBOA's most powerful features is the support for dynamic, hierarchical value structures. Events and annotations can contain arbitrarily complex nested data without schema modification.
 
-![Values Hierarchical Structure](doc/fig/values_structure.jpg)
+![Values Hierarchical Structure](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/values_structure.jpg)
 
 ##### Supported Data Types #####
 
@@ -417,25 +417,66 @@ https://github.com/Daniel-Brosnan-Blazquez/s2boa
 https://github.com/Daniel-Brosnan-Blazquez/s3boa
 https://github.com/Daniel-Brosnan-Blazquez/bankboa
 
+## Installation ##
+
+Install EBOA into a virtual environment:
+
+```bash
+python3.9 -m venv .venv
+source .venv/bin/activate
+python -m pip install eboa
+```
+
+To install from a checkout instead, run `python -m pip install .` from the repository root, or `python -m pip install --editable '.[tests]'` for development.
+
+The EBOA distribution includes both the `eboa` engine and the `rboa` reporting package, their commands and resources. Installing EBOA also installs `rboa_reporting.py` and `rboa_triggering.py`; no separate RBOA installation is needed. RBOA shares EBOA’s database and SQL model. Configure writable resource and log directories before using the engine:
+
+```bash
+export EBOA_DATA_PATH="$(python -c 'from importlib.resources import files; print(files("eboa"))')"
+export EBOA_RESOURCES_PATH="$PWD/eboa-resources"
+export EBOA_LOG_PATH="$PWD/eboa-log"
+export EBOA_SCHEMAS_PATH="$EBOA_DATA_PATH/schemas"
+export RBOA_ARCHIVE_PATH="$PWD/rboa-archive"
+mkdir -p "$EBOA_RESOURCES_PATH" "$EBOA_LOG_PATH" "$RBOA_ARCHIVE_PATH"
+cp "$EBOA_DATA_PATH"/config/* "$EBOA_RESOURCES_PATH/"
+```
+
+Edit the JSON database configuration files in `EBOA_RESOURCES_PATH` for your PostgreSQL/PostGIS server. Install the PostgreSQL client (`psql`) for database initialization. The `eboa_init.py` command uses an explicit `-f` model when supplied; otherwise it tries the bundled SQL model and then `/datamodel/eboa_data_model.sql`. It asks for confirmation before resetting a database and reports an error if no model is available. The Docker setup below provides the full test environment.
+
+Reporting configuration and its schema are bundled in `eboa/config/reporting_generators.xml` and `eboa/schemas/reporting_generators_schema.xsd`. Existing `EBOA_RESOURCES_PATH` and `EBOA_SCHEMAS_PATH` overrides are supported. Optional `RBOA_RESOURCES_PATH` and `RBOA_SCHEMAS_PATH` overrides take precedence for reporting files.
+
+See [Publishing EBOA](https://github.com/danielbrosnan/eboa/blob/develop/doc/publishing.md) for building distributions and configuring the PyPI release workflow.
+
 ## Running tests locally ##
 
-With Docker and Docker Compose installed, run the full suite from the repository root:
+With Docker and Docker Compose installed, start the EBOA test environment and run the suite from the repository root:
 
 ```bash
 export UID_HOST_USER=$(id -u)
 export GID_HOST_USER=$(id -g)
-docker compose -f compose_dev.yml up --build --abort-on-container-exit --exit-code-from eboa
+docker compose -f compose_dev.yml up --build -d --wait
+docker compose -f compose_dev.yml exec eboa bash -ec "/scripts/initialize_eboa_ddbb.sh; cd /eboa/src; python -m pytest -v tests/ eboa/ingestions"
 ```
 
 Both Compose files pass `UID_HOST_USER` and `GID_HOST_USER` to their Dockerfiles to set the `boa` user's UID and primary group GID. Both default to `1000` when unset. Rebuild the image after changing these values.
 
-`compose_dev.yml` builds `Dockerfile.dev` from the current local `src` directory, including uncommitted changes. GitHub Actions uses `compose_github_dev.yml` and `Dockerfile.github.dev`, which clones the selected repository and branch. Rebuild after changing the source. No GitHub repository or branch variables are needed. The test container waits for PostgreSQL, initializes the EBOA, SBOA and UBOA databases, then runs `tests/` and `eboa/ingestions`. The command returns the test exit status.
+`compose_dev.yml` builds `Dockerfile.dev` from the current local checkout and mounts it at `/eboa`, including uncommitted changes. The local development image installs EBOA in editable mode into `/usr/local/eboa-venv`; its `eboa` and `rboa` imports resolve to `/eboa/src`. Commands in `/scripts` link to the checkout and take priority over pip’s installed copies. Local Python and command-script edits are therefore picked up by new processes without rebuilding or reinstalling. Restart any running Python process to load its edits. Rebuild after changing dependencies, package metadata, Docker configuration, or the host UID/GID.
+
+To rebuild the development container use the following command:
+
+```bash
+docker compose -f compose_dev.yml up -d --build eboa
+```
+
+The paths should be `/eboa/src/eboa/__init__.py` and `/eboa/src/rboa/__init__.py`.
+
+GitHub Actions uses `compose_github_dev.yml` and `Dockerfile.github.dev`, which clones the selected repository and branch. The GitHub image uses a regular, non-editable EBOA installation from that checkout; rebuild to fetch and install new remote commits. No GitHub repository or branch variables are needed for local Compose development. The test command initializes the EBOA database and runs `tests/` and `eboa/ingestions`. The RBOA tests and report fixtures are included in `src/tests` and run with EBOA’s suite.
 
 To run a specific test file instead:
 
 ```bash
 docker compose -f compose_dev.yml build eboa
-docker compose -f compose_dev.yml run --rm eboa -vv tests/test_query.py
+docker compose -f compose_dev.yml exec eboa bash -ec "cd /eboa/src; python -m pytest -vv tests/test_query.py"
 ```
 
 The databases belong to a separate Compose project, use passwordless access within its network, and expose no host ports. Each test run resets these test databases. Remove the containers and database volumes when finished:
@@ -450,7 +491,7 @@ docker compose -f compose_dev.yml down -v
 
 EBOA can provide real-time metrics to Prometheus, enabling seamless integration with modern monitoring and observability stacks. The system leverages Prometheus' pull-based metrics collection model to expose operational metrics and system performance indicators from the EBOA engine and associated BOA components.
 
-![Metrics generation for Prometheus](doc/fig/metrics_generation_for_prometheus.png)
+![Metrics generation for Prometheus](https://raw.githubusercontent.com/danielbrosnan/eboa/develop/doc/fig/metrics_generation_for_prometheus.png)
 
 The Prometheus integration enables:
 

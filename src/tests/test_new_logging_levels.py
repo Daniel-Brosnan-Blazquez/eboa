@@ -12,7 +12,6 @@ import logging
 
 # Import logging
 from eboa.logging import Log
-from sboa.logging import Log as SboaLog
 
 # Import auxiliary functions
 from eboa.engine.functions import read_configuration

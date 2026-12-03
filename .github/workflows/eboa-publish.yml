@@ -1,0 +1,82 @@
+name: EBOA packaging and publishing
+
+on:
+  push:
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and verify (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.9", "3.11"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install packaging tools
+        run: python -m pip install --upgrade build twine
+      - name: Build source distribution and wheel
+        run: python -m build
+      - name: Check PyPI metadata and distribution contents
+        run: |
+          python -m twine check --strict dist/*
+          python tools/check_distribution.py dist
+      - name: Install wheel with runtime dependencies
+        run: |
+          python -m venv /tmp/eboa-installed
+          /tmp/eboa-installed/bin/python -m pip install dist/*.whl
+          /tmp/eboa-installed/bin/python -m pip check
+      - name: Smoke test installed modules and commands outside the checkout
+        run: |
+          mkdir -p /tmp/eboa-smoke/log /tmp/eboa-smoke/archive
+          cd /tmp/eboa-smoke
+          EBOA_PACKAGE_PATH="$(/tmp/eboa-installed/bin/python -c 'from importlib.resources import files; print(files("eboa"))')"
+          export EBOA_RESOURCES_PATH="$EBOA_PACKAGE_PATH/config"
+          export EBOA_SCHEMAS_PATH="$EBOA_PACKAGE_PATH/schemas"
+          export EBOA_LOG_PATH=/tmp/eboa-smoke/log
+          export RBOA_ARCHIVE_PATH=/tmp/eboa-smoke/archive
+          /tmp/eboa-installed/bin/python "$GITHUB_WORKSPACE/tools/check_installed_resources.py"
+          /tmp/eboa-installed/bin/python -c 'import eboa.engine.engine, eboa.engine.query, eboa.ingestion.orbit, rboa.engine.engine'
+          /tmp/eboa-installed/bin/eboa_ingestion.py --help
+          /tmp/eboa-installed/bin/eboa_triggering.py --help
+          /tmp/eboa-installed/bin/rboa_reporting.py --help
+          /tmp/eboa-installed/bin/rboa_triggering.py --help
+          /tmp/eboa-installed/bin/python -c 'from rboa.triggering.rboa_triggering import get_reporting_conf; get_reporting_conf()'
+      - name: Verify release tag matches the package version
+        if: github.event_name == 'release'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          /tmp/eboa-installed/bin/python -c 'import os; from importlib.metadata import version; assert os.environ["RELEASE_TAG"] == "v" + version("eboa"), "Release tag must match v<package version>"'
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.11'
+        with:
+          name: python-distributions
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/project/eboa/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-distributions
+          path: dist/
+      - name: Publish distributions using PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
