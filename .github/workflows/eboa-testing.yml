@@ -9,7 +9,7 @@ jobs:
   # Integration Test
   tests:
     name: "Integration Test"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: "Set up environment"

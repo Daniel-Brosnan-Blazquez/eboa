@@ -1,0 +1,44 @@
+services:
+   eboa_db:
+      image: postgis/postgis:16-3.5
+      container_name: eboa_db
+      # Passwordless application roles are used only on this test network.
+      environment:
+         POSTGRES_HOST_AUTH_METHOD: trust
+      restart: always
+      shm_size: 512M
+      command: -c max_connections=100 -c max_locks_per_transaction=128
+      networks:
+         - boa_network
+      healthcheck:
+         test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d postgres"]
+         interval: 2s
+         timeout: 5s
+         retries: 30
+
+   eboa:
+      build:
+         context: .
+         dockerfile: Dockerfile.dev
+         args:
+            UID_HOST_USER: ${UID_HOST_USER:-1000}
+            GID_HOST_USER: ${GID_HOST_USER:-1000}
+      depends_on:
+         eboa_db:
+            condition: service_healthy
+      container_name: eboa
+      restart: always
+      hostname: eboa
+      user: "${UID_HOST_USER:-1000}:${GID_HOST_USER:-1000}"
+      environment:
+         EBOA_DDBB_HOST: eboa_db
+      volumes:
+         - .:/eboa:rw
+      shm_size: 512M
+      networks:
+         - boa_network
+
+networks:
+   boa_network:
+      name: boa_network
+
